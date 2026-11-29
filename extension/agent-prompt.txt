@@ -1,4 +1,4 @@
-﻿版本 A · 使用默认写作要求 / 中文
+版本 A · 使用默认写作要求 / 中文
 
 请为我准备一篇微信公众号文章和配图。
 
@@ -7,7 +7,7 @@
 主题或原稿：[填写主题 / 附上原稿]
 保存目录：[填写本机绝对路径]
 
-交付：在保存目录下新建以文章标题命名的文件夹。正文保存为 article.md，图片放在 images/，依次命名 01-简短描述.png、02-简短描述.jpg，保留实际图片格式。图文对应位置写在原稿中，并推荐一张封面。保留原稿、图片及可导入插件的 article-package.json，最后给出文件路径。
+交付：在保存目录下新建以文章标题命名的文件夹。正文保存为 article.md，图片放在 images/，依次命名 01-简短描述.png、02-简短描述.jpg，保留实际图片格式。图文对应位置写在原稿中。选定的封面必须命名为 images/封面.jpg 或 images/封面.png（符合真实格式），放在排版稿开头并实际进入文章包；不要只在文件夹里放封面。保留文件名到 images[].name，并设置 coverIndex。保留原稿、图片及可导入插件的 article-package.json，最后给出文件路径。
 
 文章包格式（本条已包含规范，不依赖其他会话或预装 Skill）：
 输出一个 UTF-8 JSON，只含 schemaVersion、articleId、title、summary、source、html、images、coverIndex。
@@ -21,7 +21,7 @@ images 为按正文 img 顺序排列的 1–50 项 [{"mdniceUrl":"对应 img src
 
 ---
 
-版本 A · 使用默认写作要求 / English
+Version A · Write a new article / English
 
 Prepare a WeChat article and its illustrations.
 
@@ -30,7 +30,7 @@ Writing: Use conversational language, short paragraphs and clear headings. Verif
 Topic or draft: [describe / attach]
 Output directory: [absolute local path]
 
-Deliverables: Create a folder named after the article title under the output directory. Save article.md and images/01-short-description.png, images/02-short-description.jpg, preserving actual image formats. Mark image placement in the draft and recommend a cover. Keep the editable article, images and an importable article-package.json. Provide the resulting file paths.
+Deliverables: Create a folder named after the article title under the output directory. Save article.md and images/01-short-description.png, images/02-short-description.jpg, preserving actual image formats. Mark image placement in the draft. Name the selected cover images/封面.jpg or images/封面.png matching its real format; put it at the beginning of the layout and include it in the package, not only in the folder. Preserve filenames in images[].name and set coverIndex. Keep the editable article, images and an importable article-package.json. Provide the resulting file paths.
 
 Package format (self-contained; no prior session or installed Skill required):
 Write UTF-8 JSON with only schemaVersion, articleId, title, summary, source, html, images and coverIndex.
@@ -44,16 +44,20 @@ Use a real MDnice export. Never fabricate the source or label custom HTML as a M
 
 ---
 
-版本 B · 保留我的写作风格 / 中文
+版本 B · 已有定稿，只整理打包 / 中文
 
-请整理并交付我的微信公众号文章和图片，遵循我提供的原稿、写作指令或风格参考，不另设写作风格要求，也不改写已定稿内容。
+请使用我提供的已有定稿和图片，只整理、命名、保存并打包，不重新创作文章。
 
-原稿、素材或我的写作要求：[粘贴 / 附件]
+定稿标题、正文和图片：[附上已有定稿文件及全部图片]
+保存根目录：[填写本机绝对路径]
 
-主题或原稿：[填写主题 / 附上原稿]
-保存目录：[填写本机绝对路径]
-
-交付：在保存目录下新建以文章标题命名的文件夹。正文保存为 article.md，图片放在 images/，依次命名 01-简短描述.png、02-简短描述.jpg，保留实际图片格式。图文对应位置写在原稿中，并推荐一张封面。保留原稿、图片及可导入插件的 article-package.json，最后给出文件路径。
+1. 内容保持原样：不改标题、措辞、标点、段落、小标题或正文图片顺序，不润色、不扩写、不补写，也不另外寻找或生成配图。摘要使用我提供的版本；未提供时留空。若缺少必要素材，明确指出，不自行编造。
+2. 保存位置：在上述根目录下创建“文章标题”文件夹，所有文件放在里面。若本次未填写根目录，沿用我已明确指定的目录或本机配置；仍无法确定再询问，不自行改存 Downloads、桌面或临时目录。标题含路径分隔符时仅在文件夹名里替换，文章标题不变。同篇更新沿用原文件夹，覆盖前把旧版放入“历史版本/”。
+3. 原稿备份：把收到的定稿文件原样保存在 original/，不覆盖。另保存 article.md 作为图文排版稿，保留定稿文字与换行，仅调整图片引用路径以匹配整理后的文件。
+4. 图片命名：我指定的封面命名为 images/封面.jpg 或 images/封面.png，扩展名必须符合真实格式。其余图片按原正文顺序命名为 images/01-简短描述.jpg、images/02-简短描述.png，依次编号；不要重新压缩、裁剪或改画图片。多张图片都叫“封面”时先明确选择，只将选定的一张作为本篇封面；没有指定封面时先说明，不把任意正文图冒充指定封面。
+5. 封面入包：将选定封面放到图文排版稿开头，原定稿文字及其余图片顺序不变；封面已在开头时不要重复插入。它必须实际进入 MDnice 正文 HTML 和文章包图片列表。保留原文件名到 images[].name，设置正确的 coverIndex；不要只把封面存进文件夹却漏出文章包。用户仍可在插件里手动改选。
+6. 打包保存：使用真实 MDnice 排版导出，按下方格式保存 article-package.json。保存 image-map.json，内容为按正文顺序排列的 [{mdniceUrl,name}]，关联在线图片地址和整理后的文件名。JSON 生成与打包由你一并完成，不要让我手改。若缺少真实导出或上传条件，交付已完成素材并明确缺项，不把未完成的包称为可导入。
+7. 最后交付：给出文章文件夹、article.md、images/封面文件和 article-package.json 的绝对路径，说明图片总数及封面位置。不要操作公众号保存、预览或正式发表。
 
 文章包格式（本条已包含规范，不依赖其他会话或预装 Skill）：
 输出一个 UTF-8 JSON，只含 schemaVersion、articleId、title、summary、source、html、images、coverIndex。
@@ -67,16 +71,20 @@ images 为按正文 img 顺序排列的 1–50 项 [{"mdniceUrl":"对应 img src
 
 ---
 
-版本 B · 保留我的写作风格 / English
+Version B · Package an existing final article / English
 
-Package my WeChat article and images using my supplied draft, writing instructions or style reference. Do not impose an additional writing style or rewrite approved content.
+Use my supplied final article and images. Only organize, name, save and package them; do not write a new article.
 
-My draft, assets or writing instructions: [paste / attach]
+Final title, text and images: [attach the approved files and all images]
+Output root: [absolute local path]
 
-Topic or draft: [describe / attach]
-Output directory: [absolute local path]
-
-Deliverables: Create a folder named after the article title under the output directory. Save article.md and images/01-short-description.png, images/02-short-description.jpg, preserving actual image formats. Mark image placement in the draft and recommend a cover. Keep the editable article, images and an importable article-package.json. Provide the resulting file paths.
+1. Preserve the content: do not change the title, wording, punctuation, paragraphs, headings or body-image order. Do not polish, expand, add text, source new images or generate illustrations. Use my supplied summary; otherwise leave it empty. Identify missing assets instead of inventing them.
+2. Destination: create a folder named after the article title under the output root and keep every deliverable inside it. If the root is omitted, use my previously specified directory or local configuration; ask if still unknown. Do not silently switch to Downloads, Desktop or a temporary directory. Replace path separators only in the folder name, never in the article title. Reuse the folder for revisions and back up previous files in 历史版本/ before overwriting.
+3. Original backup: preserve the received final files unchanged in original/. Save a separate article.md for layout, preserving final text and line breaks and updating only image references to the organized files.
+4. Image names: name my selected cover images/封面.jpg or images/封面.png, matching its actual format. Name remaining images images/01-short-description.jpg, images/02-short-description.png, and so on in original body order. Do not recompress, crop or redraw them. If multiple images are marked 封面, resolve the choice first and use only the chosen one. If no cover is specified, report that; do not pretend an arbitrary body image is my selected cover.
+5. Include the cover: place the selected cover at the beginning of the layout copy, preserving final text and the remaining image order. Do not duplicate it if already first. It must be present in the actual MDnice body HTML and package image list. Preserve filenames in images[].name and set coverIndex correctly. A cover file left outside the package is not a completed cover. Users may still select another image in the extension.
+6. Package: use a real MDnice export and save article-package.json following the format below. Save image-map.json as [{mdniceUrl,name}] in body order, mapping uploaded URLs to the organized filenames. Generate the finished JSON yourself; do not ask me to edit it manually. If actual export or upload access is missing, deliver the available assets and identify the missing step without calling the package importable.
+7. Handoff: provide absolute paths to the article folder, article.md, the images/封面 file and article-package.json, plus image count and cover position. Do not save, preview or publish in WeChat.
 
 Package format (self-contained; no prior session or installed Skill required):
 Write UTF-8 JSON with only schemaVersion, articleId, title, summary, source, html, images and coverIndex.

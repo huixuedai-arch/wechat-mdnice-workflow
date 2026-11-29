@@ -67,7 +67,7 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),ass
  assert.equal(await page.evaluate(()=>document.characterSet),'UTF-8');
  assert.equal(await page.locator('[data-copy]').count(),4);
  await page.evaluate(()=>{Object.defineProperty(navigator,'clipboard',{value:{writeText:async t=>{window.copied=t;}}});});
- await page.locator('[data-copy=zh-custom]').click();const copied=await page.evaluate(()=>window.copied);assert.match(copied,/不另设写作风格/);assert.match(copied,/schemaVersion/);assert.match(copied,/htmlSha256/);assert.doesNotMatch(copied,/口语化、短段落/);
+ await page.locator('[data-copy=zh-custom]').click();const copied=await page.evaluate(()=>window.copied);assert.match(copied,/已有定稿/);assert.match(copied,/不润色、不扩写、不补写/);assert.match(copied,/images\/封面/);assert.match(copied,/保存根目录/);assert.match(copied,/original\//);assert(!/风格参考|我的写作要求/.test(copied));assert.match(copied,/schemaVersion/);assert.match(copied,/htmlSha256/);assert.doesNotMatch(copied,/口语化、短段落/);
  await page.locator('[data-copy=en]').click();assert.match(await page.evaluate(()=>window.copied),/Package format/);
  assert.match(await page.locator('#zh').textContent(),/请为我准备/);assert.match(await page.locator('#en').textContent(),/Prepare a WeChat article/);
  console.log('PASS popup import, stats, thumbnail selection, collapsed advanced actions, primary run and no repeat send');
