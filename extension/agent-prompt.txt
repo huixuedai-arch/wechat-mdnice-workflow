@@ -12,6 +12,7 @@
 文章包格式（本条已包含规范，不依赖其他会话或预装 Skill）：
 输出一个 UTF-8 JSON，只含 schemaVersion、articleId、title、summary、source、html、images、coverIndex。
 schemaVersion 为 1；articleId 为 1–100 位字母、数字、横线或下划线，同篇保持稳定；title 为 1–64 字符，summary 最多 120 字符。
+只交付 MDnice 正文 HTML 片段，不要包含 html/head/body、script、iframe、style、link 或 base 标签。导出若含仅带 charset="utf-8"（或 utf8）的 META 编码声明，打包时移除；其他 META 一律拒绝。先清理编码声明，再计算最终 html 的 UTF-8 SHA-256；不要改变正文、内联样式、图片地址或顺序。
 html 为实际 MDnice 导出的正文 HTML，保留内联样式，最多 2 MB。source 为 {"kind":"mdnice-rendered","url":"实际 https://editor.mdnice.com/ 文章 URL","theme":"实际主题","htmlSha256":"html 原始字符串 UTF-8 SHA-256 小写十六进制值"}。
 images 为按正文 img 顺序排列的 1–50 项 [{"mdniceUrl":"对应 img src 的公开 HTTPS 地址"}]。可选 wechatUrl 仅可为 qpic.cn HTTPS 地址。coverIndex 为从 0 开始的有效封面图片索引。
 正文只用普通排版标签，不含 script、iframe、svg、事件属性、srcset 或含 URL 的 CSS；不放作者配置、接收微信号或登录凭据。
@@ -33,6 +34,7 @@ Deliverables: Create a folder named after the article title under the output dir
 Package format (self-contained; no prior session or installed Skill required):
 Write UTF-8 JSON with only schemaVersion, articleId, title, summary, source, html, images and coverIndex.
 schemaVersion is 1; articleId is a stable 1–100 character identifier using letters, digits, hyphens or underscores; title is 1–64 characters; summary is at most 120 characters.
+Deliver only the MDnice body HTML fragment, without html/head/body, script, iframe, style, link or base tags. Strip META tags only when their sole attribute is charset="utf-8" (or utf8); reject all other META tags. Calculate the UTF-8 SHA-256 of the final HTML after this cleanup. Preserve body content, inline styles, image URLs and order.
 html is the actual MDnice body HTML export with inline styles, at most 2 MB. source is {"kind":"mdnice-rendered","url":"actual https://editor.mdnice.com/ article URL","theme":"actual theme","htmlSha256":"lowercase SHA-256 of the exact UTF-8 html string"}.
 images is an ordered array of 1–50 items [{"mdniceUrl":"public HTTPS URL matching the corresponding body img src"}]. Optional wechatUrl must use a qpic.cn HTTPS address. coverIndex is a valid zero-based image index.
 Use ordinary formatting tags, no scripts, iframes, SVG, event attributes, srcset or URL-bearing CSS. Exclude author configuration, recipients and credentials.
@@ -54,6 +56,7 @@ Use a real MDnice export. Never fabricate the source or label custom HTML as a M
 文章包格式（本条已包含规范，不依赖其他会话或预装 Skill）：
 输出一个 UTF-8 JSON，只含 schemaVersion、articleId、title、summary、source、html、images、coverIndex。
 schemaVersion 为 1；articleId 为 1–100 位字母、数字、横线或下划线，同篇保持稳定；title 为 1–64 字符，summary 最多 120 字符。
+只交付 MDnice 正文 HTML 片段，不要包含 html/head/body、script、iframe、style、link 或 base 标签。导出若含仅带 charset="utf-8"（或 utf8）的 META 编码声明，打包时移除；其他 META 一律拒绝。先清理编码声明，再计算最终 html 的 UTF-8 SHA-256；不要改变正文、内联样式、图片地址或顺序。
 html 为实际 MDnice 导出的正文 HTML，保留内联样式，最多 2 MB。source 为 {"kind":"mdnice-rendered","url":"实际 https://editor.mdnice.com/ 文章 URL","theme":"实际主题","htmlSha256":"html 原始字符串 UTF-8 SHA-256 小写十六进制值"}。
 images 为按正文 img 顺序排列的 1–50 项 [{"mdniceUrl":"对应 img src 的公开 HTTPS 地址"}]。可选 wechatUrl 仅可为 qpic.cn HTTPS 地址。coverIndex 为从 0 开始的有效封面图片索引。
 正文只用普通排版标签，不含 script、iframe、svg、事件属性、srcset 或含 URL 的 CSS；不放作者配置、接收微信号或登录凭据。
@@ -75,6 +78,7 @@ Deliverables: Create a folder named after the article title under the output dir
 Package format (self-contained; no prior session or installed Skill required):
 Write UTF-8 JSON with only schemaVersion, articleId, title, summary, source, html, images and coverIndex.
 schemaVersion is 1; articleId is a stable 1–100 character identifier using letters, digits, hyphens or underscores; title is 1–64 characters; summary is at most 120 characters.
+Deliver only the MDnice body HTML fragment, without html/head/body, script, iframe, style, link or base tags. Strip META tags only when their sole attribute is charset="utf-8" (or utf8); reject all other META tags. Calculate the UTF-8 SHA-256 of the final HTML after this cleanup. Preserve body content, inline styles, image URLs and order.
 html is the actual MDnice body HTML export with inline styles, at most 2 MB. source is {"kind":"mdnice-rendered","url":"actual https://editor.mdnice.com/ article URL","theme":"actual theme","htmlSha256":"lowercase SHA-256 of the exact UTF-8 html string"}.
 images is an ordered array of 1–50 items [{"mdniceUrl":"public HTTPS URL matching the corresponding body img src"}]. Optional wechatUrl must use a qpic.cn HTTPS address. coverIndex is a valid zero-based image index.
 Use ordinary formatting tags, no scripts, iframes, SVG, event attributes, srcset or URL-bearing CSS. Exclude author configuration, recipients and credentials.

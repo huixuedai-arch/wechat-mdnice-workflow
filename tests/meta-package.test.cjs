@@ -1,0 +1,15 @@
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),os=require('os'),assert=require('node:assert/strict'),{spawnSync}=require('child_process'),crypto=require('crypto');
+(async()=>{const r=path.resolve(__dirname,'..'),tmp=fs.mkdtempSync(path.join(os.tmpdir(),'wechat-meta-')),browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH});try{
+ const page=await browser.newPage();await page.route('https://**',r=>r.abort());await page.goto('about:blank');await page.addScriptTag({content:fs.readFileSync(path.join(r,'extension/editor-adapter.js'),'utf8')});
+ const body='<section style="padding:10px"><h2>标题</h2><p>正文 &amp; 空格</p><img src="https://images.example.org/a.png"></section>';
+ const allowed=["<meta charset='utf-8'>",'<META CHARSET="UTF8"/>','<meta charset=" UTF-8 ">'];
+ const denied=['<meta http-equiv="refresh" content="0;url=https://example.org">','<meta charset="utf-8" onload="bad()">','<meta name="viewport" content="width=device-width">','<meta charset="gbk">','<meta charset="utf-8" http-equiv="refresh">'];
+ for(const [i,meta] of [...allowed,...denied].entries()){
+  const raw=meta+'\n'+body,src=path.join(tmp,'input.html'),out=path.join(tmp,'out'+i+'.json');fs.writeFileSync(src,raw);
+  const proc=spawnSync('python3',[path.join(r,'skills/wechat-workflow/scripts/build_package.py'),'--html',src,'--source-url','https://editor.mdnice.com/?outId=test','--article-id','meta-test','--title','Title','--output',out],{encoding:'utf8'});
+  const result=await page.evaluate(html=>{try{return {html:EditorialEditor.prepared({html,source:{kind:'mdnice-rendered'},images:[{mdniceUrl:'https://images.example.org/a.png'}]})};}catch(e){return {error:e.message};}},raw);
+  if(i<allowed.length){assert.equal(proc.status,0,proc.stderr);const pkg=JSON.parse(fs.readFileSync(out));assert.equal(pkg.html,'\n'+body);assert.equal(pkg.source.htmlSha256,crypto.createHash('sha256').update(pkg.html).digest('hex'));assert(!result.error,result.error);assert(!/<meta/i.test(result.html));assert(result.html.includes('padding:10px'));assert(result.html.includes('正文 &amp; 空格'));}else{assert.notEqual(proc.status,0);assert(!fs.existsSync(out));assert(result.error);}
+ }
+ if(process.env.WECHAT_LOCAL_PACKAGE){const p=JSON.parse(fs.readFileSync(process.env.WECHAT_LOCAL_PACKAGE));assert.equal(p.source.htmlSha256,crypto.createHash('sha256').update(p.html).digest('hex'));const result=await page.evaluate(a=>{try{const d=document.createElement('div');d.innerHTML=EditorialEditor.prepared(a);return {images:d.querySelectorAll('img').length,meta:d.querySelectorAll('meta').length};}catch(e){return {error:e.message};}},p);assert(!result.error,result.error);assert.equal(result.images,p.images.length);assert.equal(result.meta,0);console.log('PASS current local article package and image order');}
+ console.log('PASS encoding cleanup, preserved body/styles/hash, active and other META rejected');
+ }finally{await browser.close();fs.rmSync(tmp,{recursive:true,force:true});}})().catch(e=>{console.error(e);process.exitCode=1});

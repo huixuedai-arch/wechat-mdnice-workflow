@@ -23,6 +23,7 @@
   const d=document.createElement('div');d.innerHTML=a.html;
   const tags=new Set('SECTION DIV P SPAN H1 H2 H3 H4 H5 H6 STRONG B EM I U S DEL BR HR UL OL LI BLOCKQUOTE PRE CODE TABLE THEAD TBODY TFOOT TR TH TD FIGURE FIGCAPTION IMG A SUP SUB'.split(' '));
   for(const e of d.querySelectorAll('*')){
+   if(e.tagName==='META'&&e.attributes.length===1&&e.hasAttribute('charset')&&/^utf-?8$/i.test(e.getAttribute('charset').trim())){e.remove();continue;}
    if(!tags.has(e.tagName))throw Error('正文包含不支持的标签：'+e.tagName);
    for(const at of [...e.attributes]){
     if(/^on/i.test(at.name)||['srcdoc','srcset','contenteditable','formaction'].includes(at.name))throw Error('正文包含不支持的活动属性');
