@@ -37,7 +37,7 @@
   if(p.source?.kind!=='mdnice-rendered'||new URL(p.source.url).origin!=='https://editor.mdnice.com')fail('需要实际 MDnice 排版来源');
   const htmlSha=await sha(p.html);if(htmlSha!==p.source.htmlSha256)fail('MDnice HTML 哈希不符，文章包已损坏或被修改');
   if(!Array.isArray(p.images)||p.images.length<1||p.images.length>50)fail('文章包需含 1–50 张图片（封面从正文选择）');
-  const images=p.images.map(im=>{const out={mdniceUrl:https(im.mdniceUrl)};if(im.wechatUrl){out.wechatUrl=https(im.wechatUrl);if(!/(^|\.)qpic\.cn$/.test(new URL(out.wechatUrl).hostname))fail('微信图片须为 qpic.cn 地址');}return out;});
+  const images=p.images.map(im=>{const out={mdniceUrl:https(im.mdniceUrl)};if(im.name!==undefined)out.name=text(im.name,'图片文件名',120);if(im.wechatUrl){out.wechatUrl=https(im.wechatUrl);if(!/(^|\.)qpic\.cn$/.test(new URL(out.wechatUrl).hostname))fail('微信图片须为 qpic.cn 地址');}return out;});
   if(!Number.isInteger(p.coverIndex)||p.coverIndex<0||p.coverIndex>=images.length)fail('封面图片序号无效');
   const out={schemaVersion:1,articleId:id,title,summary,html:p.html,source:{kind:'mdnice-rendered',url:p.source.url,theme:String(p.source.theme||''),htmlSha256:htmlSha},images,coverIndex:p.coverIndex};
   return {...out,hash:await sha(JSON.stringify(out))};

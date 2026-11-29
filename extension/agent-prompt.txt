@@ -15,6 +15,7 @@ schemaVersion 为 1；articleId 为 1–100 位字母、数字、横线或下划
 只交付 MDnice 正文 HTML 片段，不要包含 html/head/body、script、iframe、style、link 或 base 标签。导出若含仅带 charset="utf-8"（或 utf8）的 META 编码声明，打包时移除；其他 META 一律拒绝。先清理编码声明，再计算最终 html 的 UTF-8 SHA-256；不要改变正文、内联样式、图片地址或顺序。
 html 为实际 MDnice 导出的正文 HTML，保留内联样式，最多 2 MB。source 为 {"kind":"mdnice-rendered","url":"实际 https://editor.mdnice.com/ 文章 URL","theme":"实际主题","htmlSha256":"html 原始字符串 UTF-8 SHA-256 小写十六进制值"}。
 images 为按正文 img 顺序排列的 1–50 项 [{"mdniceUrl":"对应 img src 的公开 HTTPS 地址"}]。可选 wechatUrl 仅可为 qpic.cn HTTPS 地址。coverIndex 为从 0 开始的有效封面图片索引。
+封面规则：保留每张图片的原文件名到 images[].name。文件名含“封面”且仅有一张时，自动将其对应的正文图片索引写入 coverIndex；没有候选时默认第一张，多张候选时先明确选择，不猜测。显式指定封面优先，插件内仍可手动改选。MDnice 地址若已变成随机文件名，给打包工具 --image-map 传入按正文顺序的 [{mdniceUrl,name}] 映射；--cover 为从 1 开始的显式选择。封面必须对应包内图片，独立封面不能只按名称冒认为正文首图。此规则用于普通文章；贴图仍以第一张为封面。
 正文只用普通排版标签，不含 script、iframe、svg、事件属性、srcset 或含 URL 的 CSS；不放作者配置、接收微信号或登录凭据。
 必须使用真实 MDnice 导出，不得伪造来源或用自制 HTML 冒充。若当前无法取得导出，先交付 article.md 与图片，明确缺少真实排版 HTML，不能宣称文章包已可导入。
 
@@ -37,6 +38,7 @@ schemaVersion is 1; articleId is a stable 1–100 character identifier using let
 Deliver only the MDnice body HTML fragment, without html/head/body, script, iframe, style, link or base tags. Strip META tags only when their sole attribute is charset="utf-8" (or utf8); reject all other META tags. Calculate the UTF-8 SHA-256 of the final HTML after this cleanup. Preserve body content, inline styles, image URLs and order.
 html is the actual MDnice body HTML export with inline styles, at most 2 MB. source is {"kind":"mdnice-rendered","url":"actual https://editor.mdnice.com/ article URL","theme":"actual theme","htmlSha256":"lowercase SHA-256 of the exact UTF-8 html string"}.
 images is an ordered array of 1–50 items [{"mdniceUrl":"public HTTPS URL matching the corresponding body img src"}]. Optional wechatUrl must use a qpic.cn HTTPS address. coverIndex is a valid zero-based image index.
+Cover rule for ordinary articles: retain original filenames in images[].name. When exactly one filename contains “封面”, set coverIndex to that body image index. With no match, use the first image; with multiple matches, require an explicit choice. Explicit selection takes priority and users may still change it in the extension. For opaque MDnice upload URLs, pass --image-map with [{mdniceUrl,name}] in body order; --cover is a one-based explicit override. A separate cover must not be mistaken for the first body image. Image posts still use the first image as cover.
 Use ordinary formatting tags, no scripts, iframes, SVG, event attributes, srcset or URL-bearing CSS. Exclude author configuration, recipients and credentials.
 Use a real MDnice export. Never fabricate the source or label custom HTML as a MDnice export. If no actual export is available, deliver article.md and images and clearly identify the missing formatted HTML; do not claim the package is importable.
 
@@ -59,6 +61,7 @@ schemaVersion 为 1；articleId 为 1–100 位字母、数字、横线或下划
 只交付 MDnice 正文 HTML 片段，不要包含 html/head/body、script、iframe、style、link 或 base 标签。导出若含仅带 charset="utf-8"（或 utf8）的 META 编码声明，打包时移除；其他 META 一律拒绝。先清理编码声明，再计算最终 html 的 UTF-8 SHA-256；不要改变正文、内联样式、图片地址或顺序。
 html 为实际 MDnice 导出的正文 HTML，保留内联样式，最多 2 MB。source 为 {"kind":"mdnice-rendered","url":"实际 https://editor.mdnice.com/ 文章 URL","theme":"实际主题","htmlSha256":"html 原始字符串 UTF-8 SHA-256 小写十六进制值"}。
 images 为按正文 img 顺序排列的 1–50 项 [{"mdniceUrl":"对应 img src 的公开 HTTPS 地址"}]。可选 wechatUrl 仅可为 qpic.cn HTTPS 地址。coverIndex 为从 0 开始的有效封面图片索引。
+封面规则：保留每张图片的原文件名到 images[].name。文件名含“封面”且仅有一张时，自动将其对应的正文图片索引写入 coverIndex；没有候选时默认第一张，多张候选时先明确选择，不猜测。显式指定封面优先，插件内仍可手动改选。MDnice 地址若已变成随机文件名，给打包工具 --image-map 传入按正文顺序的 [{mdniceUrl,name}] 映射；--cover 为从 1 开始的显式选择。封面必须对应包内图片，独立封面不能只按名称冒认为正文首图。此规则用于普通文章；贴图仍以第一张为封面。
 正文只用普通排版标签，不含 script、iframe、svg、事件属性、srcset 或含 URL 的 CSS；不放作者配置、接收微信号或登录凭据。
 必须使用真实 MDnice 导出，不得伪造来源或用自制 HTML 冒充。若当前无法取得导出，先交付 article.md 与图片，明确缺少真实排版 HTML，不能宣称文章包已可导入。
 
@@ -81,5 +84,6 @@ schemaVersion is 1; articleId is a stable 1–100 character identifier using let
 Deliver only the MDnice body HTML fragment, without html/head/body, script, iframe, style, link or base tags. Strip META tags only when their sole attribute is charset="utf-8" (or utf8); reject all other META tags. Calculate the UTF-8 SHA-256 of the final HTML after this cleanup. Preserve body content, inline styles, image URLs and order.
 html is the actual MDnice body HTML export with inline styles, at most 2 MB. source is {"kind":"mdnice-rendered","url":"actual https://editor.mdnice.com/ article URL","theme":"actual theme","htmlSha256":"lowercase SHA-256 of the exact UTF-8 html string"}.
 images is an ordered array of 1–50 items [{"mdniceUrl":"public HTTPS URL matching the corresponding body img src"}]. Optional wechatUrl must use a qpic.cn HTTPS address. coverIndex is a valid zero-based image index.
+Cover rule for ordinary articles: retain original filenames in images[].name. When exactly one filename contains “封面”, set coverIndex to that body image index. With no match, use the first image; with multiple matches, require an explicit choice. Explicit selection takes priority and users may still change it in the extension. For opaque MDnice upload URLs, pass --image-map with [{mdniceUrl,name}] in body order; --cover is a one-based explicit override. A separate cover must not be mistaken for the first body image. Image posts still use the first image as cover.
 Use ordinary formatting tags, no scripts, iframes, SVG, event attributes, srcset or URL-bearing CSS. Exclude author configuration, recipients and credentials.
 Use a real MDnice export. Never fabricate the source or label custom HTML as a MDnice export. If no actual export is available, deliver article.md and images and clearly identify the missing formatted HTML; do not claim the package is importable.

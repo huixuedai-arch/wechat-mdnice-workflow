@@ -1,6 +1,6 @@
 {
   "name": "wechat-mdnice-workflow",
-  "version": "1.11.1",
+  "version": "1.11.2",
   "private": true,
   "scripts": {
     "test": "node tests/core.test.cjs && node tests/worker.test.cjs",
@@ -12,7 +12,8 @@
     "test:feedback": "node tests/feedback.test.cjs",
     "test:published": "node tests/published.test.cjs",
     "test:published-rebuild": "node tests/published-rebuild.test.cjs",
-    "test:meta": "node tests/meta-package.test.cjs"
+    "test:meta": "node tests/meta-package.test.cjs",
+    "test:cover": "python3 tests/cover-package.test.py"
   },
   "devDependencies": {
     "playwright": "1.62.1",

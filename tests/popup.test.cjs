@@ -8,12 +8,14 @@ const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),ass
  await page.goto('http://127.0.0.1:'+server.address().port);
  assert.equal(await page.locator('#run').isDisabled(),true);
  const pkg=JSON.parse(fs.readFileSync(path.join(__dirname,'../examples/article-package.json'),'utf8'));
- pkg.html += '<p><img src="https://images.example.org/second.png"></p>';pkg.images.push({mdniceUrl:'https://images.example.org/second.png'});pkg.source.htmlSha256=require('crypto').createHash('sha256').update(pkg.html).digest('hex');
+ pkg.html += '<p><img src="https://images.example.org/second.png"></p>';pkg.images.push({mdniceUrl:'https://images.example.org/second.png',name:'封面.png'});pkg.coverIndex=1;pkg.source.htmlSha256=require('crypto').createHash('sha256').update(pkg.html).digest('hex');
  await page.locator('#package').setInputFiles({name:'article.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(pkg))});
  await page.waitForFunction(()=>document.querySelector('#article-info').textContent.includes('标题：'));
  assert.equal(await page.locator('#cover-grid img').count(),pkg.images.length);
+ assert(await page.locator('#cover-grid input').last().isChecked());await page.locator('#cover-grid input').first().check();await page.waitForFunction(()=>state.article.coverIndex===0);assert.equal(await page.evaluate(()=>state.article.images[1].name),'封面.png');
+
  await page.locator('#mode-photo').click();assert(await page.locator('#run').isDisabled());await page.locator('#mode-news').click();assert(!(await page.locator('#run').isDisabled()));
- await page.evaluate(()=>window.stage='blocked');await page.waitForTimeout(2100);assert.match(await page.locator('#progress').textContent(),/尚未启动/);await page.evaluate(()=>window.stage='尚未运行');
+ await page.evaluate(()=>window.stage='blocked');await page.waitForTimeout(2100);assert.match(await page.locator('#progress').textContent(),/已选择第 1 张作为封面/);await page.evaluate(()=>window.stage='尚未运行');
  assert.match(await page.locator('#article-info').textContent(),/正文：.*字.*小标题图片：.*张/);
  assert.equal(await page.locator('#advanced').getAttribute('open'),null);
  assert.equal(await page.locator('#advanced button').count(),2);
